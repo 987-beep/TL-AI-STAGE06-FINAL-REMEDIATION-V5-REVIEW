@@ -1,0 +1,68 @@
+{
+  "stage": "06_v5_final_concurrency_and_audit",
+  "timestamp_utc": "2026-12-12T13:13:39Z",
+  "host_before": {
+    "cpu_percent": 26.5,
+    "ram_total_gib": 15.88,
+    "ram_available_gib": 4.02,
+    "ram_percent_used": 74.7,
+    "process_threads": 4,
+    "process_handles": 139
+  },
+  "host_after": {
+    "cpu_percent": 20.2,
+    "ram_total_gib": 15.88,
+    "ram_available_gib": 4.03,
+    "ram_percent_used": 74.6,
+    "process_threads": 4,
+    "process_handles": 197
+  },
+  "hardware_availability": {
+    "physical_microphones": 1,
+    "physical_speakers": 2,
+    "physical_cameras": [
+      0
+    ],
+    "microphone_hardware_status": "AVAILABLE"
+  },
+  "mic_cleanup_concurrency": {
+    "classification": "SIMULATED_HARDWARE",
+    "mic_startup_ms": 0.5,
+    "mic_shutdown_ms": 6.35,
+    "shutdown_final_state": "OFF",
+    "concurrent_close_callers": 12,
+    "cleanup_elapsed_ms": 8.3,
+    "native_close_count_handle_0": 1,
+    "native_close_count_handle_1": 1,
+    "max_concurrent_native_close_operations": 1,
+    "leaked_streams": 0
+  },
+  "camera_hardware": {
+    "classification": "REAL_HARDWARE",
+    "camera_index": 0,
+    "startup_ms": 2012.49,
+    "first_frame_ms": 32.16,
+    "frame_bytes": 5796,
+    "shutdown_ms": 320.77,
+    "final_state": "OFF"
+  },
+  "speaker_barge_in_hardware": {
+    "classification": "REAL_HARDWARE",
+    "device": "Headphones (Redmi Buds 4 Active",
+    "barge_in_stop_ms": 7.75,
+    "playback_status": "interrupted"
+  },
+  "installation_anchor": {
+    "classification": "REAL_FILESYSTEM",
+    "approved_project_root": "A:\\KAATYA TL BROS",
+    "approved_prod_root": "A:\\KAATYA TL BROS\\TL AI SYSTEM\\TL_AI_PRODUCTION",
+    "missing_resources": [],
+    "validated_count": 14
+  },
+  "resource_guard": {
+    "min_available_ram_gib": 3.0,
+    "host_available_gib": 4.03,
+    "vlm_4_1gib_allowed_now": false,
+    "vlm_required_preload_gib": 7.51
+  }
+}

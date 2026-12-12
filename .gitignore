@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.sqlite
+*.db
+*.dpapi
+*.key
+*.gguf
+*.onnx
+*.bin
+*.task
+*.wav
+*.mp3
+*.jpg
+*.png
+*.exe
+.env

@@ -1,0 +1,11 @@
+# TL AI SYSTEM — Stage 06 V5 Full Source Audit
+
+**Scope:** All Stage 06 Voice, Vision, Multimodal, API, and Runtime Config modules.
+
+| Finding ID | Severity | File & Function | Root Cause | Impact | Correction | Verification |
+|---|---|---|---|---|---|---|
+| **V5-01** | **HIGH** | `src/voice/audio_io.py`: `_WinmmStreamHandle.close()`, `MicrophoneCaptureService` | Unsynchronized `_closed` flag, swallowed WinMM errors, premature return on concurrent `close()`, and `_backend_reserved` cleared on failed close. | Duplicate native WinMM cleanup, silent error loss, or restart during unresolved cleanup. | Added `_close_lock` + `_close_done_ev`, WinMM error-code checks, and persistent `_backend_reserved=True` on close failure. | `test_stage06_v5_stream_cleanup_concurrency.py` (12 concurrent callers, `native_close_count=1`, `max_concurrent=1`). |
+| **V5-02** | **MEDIUM** | `src/voice/audio_io.py`: `AudioPlaybackService.stop_playback()` / `play_wav()` | `waveOutReset(hwo)` raced with `waveOutClose(hwo)` without a handle lock. | Potential invalid-handle `waveOutReset` during playback exit. | Added `self._hwo_lock` around `waveOutReset` and `waveOutClose`. | `test_real_audio_playback_and_mid_speech_barge_in` + V5 speaker benchmark (`7.75 ms`). |
+| **V5-03** | **MEDIUM** | `src/vision/biometric_vault.py`: `BiometricVault` | `enroll()`, `get_all_active_templates()`, and `rotate_key()` lacked an intra-process lock. | Concurrent `rotate_key()` + `enroll()` could observe mixed `self._dek`/`self._key_ver`. | Added `self._lock = threading.RLock()` around vault crypto/DB methods. | `test_biometric_vault_key_rotation_tamper_and_cross_user_isolation` + `test_finding_c_*`. |
+| **V5-04** | **MEDIUM** | `src/vision/camera.py`: `CameraService.enable_camera()` | No `CameraState.STARTING` serialization if two threads called `enable_camera()` simultaneously. | Potential competing camera worker spawns. | Added `CameraState.STARTING` ownership check + `_ready_event.wait()` loop. | `test_finding_d_*` + `test_real_camera_*`. |
+| **V5-05** | **INFO** | `config/runtime_paths.json` | 14 runtime interpreters/models/binaries reside in sibling `_stage03*` folders. | Documented in `STAGE_06_V5_DEPENDENCY_AUDIT.md`. | Kept read-only within `A:\KAATYA TL BROS` and confined by `APPROVED_PROJECT_ROOT`. | `14/14` validated. |
